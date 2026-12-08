@@ -2,7 +2,7 @@ const Category = require("../models/category.model");
 
 const findAllCategories = async (req, res) => {
     try {
-        const categories = await Category.find();
+        const categories = await Category.find().sort({ createdAt: -1 });
 
         const categoriesResponse = categories.map(category => ({
             id: category._id,
