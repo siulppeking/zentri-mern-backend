@@ -7,6 +7,7 @@ const cookieParser = require('cookie-parser');
 const connectDB = require('./db');
 const authRouter = require('./routers/auth.router');
 const taskRouter = require('./routers/task.router');
+const categoryRouter = require('./routers/category.router');
 
 const app = express();
 
@@ -26,6 +27,7 @@ app.use(morgan('dev'));
 
 app.use('/api/auth', authRouter);
 app.use('/api/tasks', taskRouter);
+app.use('/api/categories', categoryRouter);
 
 const PORT = process.env.PORT || 3000;
 
